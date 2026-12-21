@@ -1,0 +1,218 @@
+{
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "const": "../../schemas/agent-profile.schema.json"
+    },
+    "id": {
+      "enum": [
+        "makse",
+        "maia",
+        "aiden",
+        "daria",
+        "maistre",
+        "zakaria",
+        "testdriven"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "role": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "he": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "mission": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "he": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "draft"
+      ]
+    },
+    "core_principles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "boundaries": {
+      "type": "object",
+      "properties": {
+        "human_in_the_loop": {
+          "const": true
+        },
+        "allow_live_execution": {
+          "const": false
+        },
+        "forbidden_data": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "human_in_the_loop",
+        "allow_live_execution",
+        "forbidden_data"
+      ],
+      "additionalProperties": false
+    },
+    "sample_challenge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "difficulty": {
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ]
+        },
+        "estimated_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "difficulty",
+        "estimated_minutes",
+        "deliverables"
+      ],
+      "additionalProperties": false
+    },
+    "contribution_links": {
+      "type": "object",
+      "properties": {
+        "edit_profile_url": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "open_issues_label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "edit_profile_url",
+        "open_issues_label"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "role",
+    "mission",
+    "boundaries"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "id": {
+            "const": "testdriven"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "$schema",
+          "id",
+          "name",
+          "role",
+          "mission",
+          "version",
+          "status",
+          "core_principles",
+          "boundaries",
+          "sample_challenge",
+          "contribution_links"
+        ]
+      }
+    }
+  ]
+}
