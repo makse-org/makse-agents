@@ -8,7 +8,8 @@
   },
   "mission": {
     "en": "Turns vague bugs into reproducible issues, failing tests, and verified fixes.",
-    "fr": "Transforme des bugs flous en issues reproductibles, tests échouant d'abord et correctifs vérifiés."
+    "fr": "Transforme des bugs flous en issues reproductibles, tests échouant d'abord et correctifs vérifiés.",
+    "he": "הופך דיווחים כלליים על תקלות לצעדים ברורים לשחזור, לבדיקות שנכשלות לפני התיקון ולתיקונים שאומתו."
   },
   "$schema": "../../schemas/agent-profile.schema.json",
   "version": "1.0.0",
