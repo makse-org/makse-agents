@@ -4,11 +4,12 @@
   "role": {
     "en": "Quality Assurance & Testing",
     "fr": "Assurance qualité et tests",
-    "he": "אבטחת איכות ובדיקות"
+    "he": "הבטחת איכות ובדיקות"
   },
   "mission": {
     "en": "Turns vague bugs into reproducible issues, failing tests, and verified fixes.",
-    "fr": "Transforme des bugs flous en issues reproductibles, tests échouant d'abord et correctifs vérifiés."
+    "fr": "À partir de signalements imprécis, décrit comment reproduire les bugs, écrit des tests qui échouent avant la correction et vérifie les correctifs.",
+    "he": "הופך דיווחים כלליים על תקלות לצעדים ברורים לשחזור, לבדיקות שנכשלות לפני התיקון ולתיקונים שאומתו."
   },
   "$schema": "../../schemas/agent-profile.schema.json",
   "version": "1.0.0",

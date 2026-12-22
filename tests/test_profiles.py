@@ -33,3 +33,20 @@ class Checks(unittest.TestCase):
                 data[field][key] = bad
                 with self.assertRaises(ValueError):
                     v.profile(data, name, validator)
+
+    def test_paired_translations(self):
+        validator = v.build()
+        source = Path("agents/maia/profile.json").read_text(encoding="utf8")
+        for lang, phrase in [("fr", "Expliquer"), ("he", "להסביר")]:
+            for field in ("role", "mission"):
+                with self.subTest(lang=lang, field=field):
+                    data = v.parse(source)
+                    data["role"].pop(lang, None)
+                    data["mission"].pop(lang, None)
+                    v.profile(data, "maia", validator)
+                    data[field][lang] = phrase
+                    with self.assertRaisesRegex(ValueError, "Incomplete translation"):
+                        v.profile(data, "maia", validator)
+                    for key in ("role", "mission"):
+                        data[key][lang] = phrase
+                    v.profile(data, "maia", validator)

@@ -54,6 +54,8 @@ def profile(data, key, validator):
     if not BLOCKED.issubset(bounds["forbidden_data"]):
         raise ValueError("Missing privacy boundaries")
     for lang in ("en", "fr", "he"):
+        if (lang in data["role"]) != (lang in data["mission"]):
+            raise ValueError(f"Incomplete translation for {lang}. Provide both role and mission.")
         if any(lang in data[f] and not data[f][lang].strip() for f in ("role", "mission")):
             raise ValueError("Empty translation")
 
